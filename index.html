@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz Avion • Shoot the Right Answer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HUD -->
+  <div id="hud">
+    <div class="row">
+      <div class="hud-item">🏆 Score: <span id="score">0</span></div>
+      <div class="hud-item">⏱️ Temps: <span id="timer">60</span>s</div>
+      <div class="hud-item">📦 Question <span id="qIndex">1</span>/<span id="qTotal">10</span></div>
+    </div>
+    <div id="questionText">Chargement…</div>
+    <div id="controls">
+      <b>Contrôles :</b> ZQSD / Flèches = bouger • Souris/Doigt = viser • Espace/Touch = tirer
+    </div>
+  </div>
+
+  <!-- Canvas Three.js -->
+  <div id="game"></div>
+
+  <!-- Boutons UI -->
+  <div id="ui">
+    <button id="btnShoot" aria-label="Tirer">🎯 Tirer</button>
+    <button id="btnPause">⏸️ Pause</button>
+    <button id="btnRestart" style="display:none;">↻ Rejouer</button>
+  </div>
+
+  <!-- Charge Three.js en module et l'expose sur window -->
+  <script type="module">
+    import * as THREE from "https://unpkg.com/three@0.158.0/build/three.module.js";
+    window.THREE = THREE; // dispo pour game.js
+  </script>
+  <!-- Notre jeu -->
+  <script type="module" src="game.js"></script>
+</body>
+</html>
